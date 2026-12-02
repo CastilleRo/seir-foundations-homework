@@ -1,0 +1,27 @@
+NETWORK ARCHITECTURE — Shibumi
+Designed for region: us-east-1
+Availability Zones:  us-east-1a, us-east-1b, us-east-1c
+
+VPC
+  Name:        balerica-vpc
+  CIDR:        10.162.0.0/16
+
+Public Subnet
+A: 10.162.1.0/24
+B: 10.162.2.0/24
+C: 10.162.3.0/24
+
+
+Private Subnet 1
+A: 10.162.11.0/24
+B: 10.162.12.0/24
+C: 10.162.13.0/24
+
+Private Subnet 2
+A: 10.162.21.0/24
+B: 10.162.22.0/24
+C: 10.162.23.0/24
+
+
+WHY I DESIGNED IT THIS WAY
+I used the Class A private range 10.0.0.0/8 (RFC 1918) and set the second octet to 162, taken from 1 plus the last two digits of my IMAGINARY Birth Year (1962) - Because I'm Really a Vampire born in 1062 A.D., so the VPC is 10.162.0.0/16. The /16 means the first 16 bits (10.162) are fixed as the network part, which leaves 16 host bits and 65,536 addresses for the whole VPC. Each subnet is a /24, meaning the first 24 bits are fixed, which gives 256 total addresses per subnet. AWS reserves 5 addresses in every subnet (the network address, the VPC router, the DNS server, one reserved for future use, and the broadcast address), so each /24 has 251 usable addresses. The third octet tells you the tier and the Availability Zone: .1, .2, .3 are public subnets in AZ A, B, C; .11, .12, .13 are Private Subnet 1 in AZ A, B, C; and .21, .22, .23 are Private Subnet 2 in AZ A, B, C. For example, 10.162.12.50 is in Private Subnet 1 in us-east-1b, so anyone can read the tier and AZ from the IP address alone. Spreading three subnets of each tier across three AZs means the workload can survive the loss of one AZ, and using only a small part of the /16 leaves plenty of unused space for future subnets, which follows the AWS Well-Architected practice for IP subnet allocation.
