@@ -16,7 +16,7 @@
 
 ## EC2 instance table
 
-| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
+| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Public Host IP | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
 |----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
 | A | 2026-12-01 | America/New_York | us-east-1a | 10.162.1.0/24 | 10.162.1.24 | vpc-02b9fe7710efc9bd3 | i-0bd98030c05ecba1b | ec2-44-210-142-45.compute-1.amazonaws.com | `screenshots/public_subnet_a.jpg` | Yes |
 | B | 2026-12-01 | America/New_York | us-east-1b | 10.162.2.0/24 | 10.162.2.247 | vpc-02b9fe7710efc9bd3 | i-0fe93bd051b6e32d3 | ec2-54-145-21-66.compute-1.amazonaws.com | `screenshots/public_subnet_b.jpg` | Yes |
