@@ -13,8 +13,8 @@ Week 7 work (VPC by hand): see [../lesson4_vpc](../lesson4_vpc)
 | Console resource map | `screenshots/tf_network_console.jpg` | Yes |
 | Reviewed destroy (18 destroyed), bucket kept | `screenshots/tf_destroy.jpg` | Yes |
 | BAM_8.1 own VPC | `screenshots/BAM_8.1.jpg` | Yes |
-| Maarek Sections 12 and 13 quizzes | `screenshots/Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` | TODO |
-| Udemy screenshots | `screenshots/Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` | TODO |
+| Maarek Sections 12 and 13 quizzes | `screenshots/Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` | Yes |
+| Udemy screenshots | `screenshots/Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` | Yes |
 | 21 runs | `runs/run01` ... `runs/run21` | TODO |
 | Terraform interview quiz | `terraform_interview_Shibumi.txt` | TODO |
 | Notes | `lesson4a_notes.md` | Yes (draft) |
