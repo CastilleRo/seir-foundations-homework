@@ -22,3 +22,8 @@ Note for Theo: I created the S3 bucket in the console instead of with a Terrafor
 - `terraform plan -destroy "-out=destroy.tfplan"`, then apply it
 - `terraform init -migrate-state` (and never `-reconfigure`)
 - `pwd` before any destroy
+
+
+## 21 runs
+
+I deployed the class lab 21 times from a separate `class5_21runs` folder that held only files 0 to 5, with local state. Each run built the same 18 resources: the VPC, 6 subnets, the Internet Gateway, an Elastic IP, a NAT gateway, 2 route tables and 6 route table associations. Between runs I changed only the VPC resource name and Name tag (`run01` to `run21`) and added 1 to the second octet of the CIDR, so run 1 was `10.162.0.0/16` and run 21 was `10.182.0.0/16`. I did the find and replace with a PowerShell command limited to the `.tf` files, because the editor's search also matched `terraform.tfstate.backup`, and state files should never be edited. After each plan I saved the plan to a file, wrote a readable copy with `terraform show`, applied that exact plan, and took the Resource map screenshot only after "Apply complete", since the private route table is created last and the map shows two route tables until then. I destroyed after every run and checked that `terraform state list` printed nothing, so no NAT gateway was left billing. The repetition made the cycle automatic, and the main lesson was that reading each plan before applying it catches name and CIDR mistakes before they reach AWS.
